@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuaderno técnico · Selector de normativas energéticas</title>
+<meta name="description" content="Asistentes personales de normativa energética y climática: PINECCAT 2030, PNIEC 2030 y PROENCAT 2050. Objetivos, calculadoras, tablas, casos y cuestionarios. Sin API key.">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="head-brand" href="#" aria-label="Cuaderno técnico">
+      <span class="brand-glyph" aria-hidden="true">§</span>
+      <span class="brand-text"><span class="brand-kicker">Asistentes energéticos y climáticos</span><span class="brand-name">Cuaderno técnico</span></span>
+    </a>
+    <div class="head-current"><span class="dot" aria-hidden="true"></span><strong>INICIO</strong><span class="head-sep">/</span><span class="head-desc">Selecciona una normativa energética</span></div>
+    <div class="head-actions">
+      <button type="button" class="head-search" id="head-search" aria-label="Abrir buscador global"><span aria-hidden="true">⌕</span> Buscar <kbd>/</kbd></button>
+    </div>
+  </div>
+</header>
+
+<!-- Contenedor para las pestañas del buscador (insertado por core.js) -->
+<div id="app"></div>
+
+<!-- CONTENIDO ESTÁTICO DE LA LANDING (fuera de #app) -->
+<section class="landing-hero" id="contenido">
+  <div class="wrap landing-hero-inner">
+    <div>
+      <p class="landing-kicker">Asistentes personales de normativa energética y climática</p>
+      <h1>PINECCAT 2030 · PNIEC 2030 · PROENCAT 2050</h1>
+      <p class="landing-lede">Objetivos, calculadoras, tablas, casos corregidos, cuestionarios y listas de comprobación para la transición energética y climática de Catalunya y España. Todo funciona en tu navegador, sin conexión, sin claves de API y sin cookies.</p>
+      <div class="hero-normas">
+        <span>PINECCAT 2030 · Catalunya</span>
+        <span>PNIEC 2030 · España</span>
+        <span>PROENCAT 2050 · Catalunya</span>
+      </div>
+    </div>
+    <aside class="landing-hero-side">
+      <p><strong>Para qué sirve:</strong> repasar criterios, comprobar cálculos y preparar documentación de planificación energética y climática.</p>
+      <p><strong>Cómo usarlo:</strong> elige una normativa, recorre sus pestañas y usa el buscador global para saltar a cualquier tabla, caso o pregunta.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="landing-quick">
+  <div class="wrap">
+    <p class="eyebrow">Acceso directo</p>
+    <div class="quick-grid">
+      <a class="quick-card" href="pinecat.html" style="--cc:#2e7d32">
+        <span class="brand-glyph" aria-hidden="true">§</span>
+        <div>
+          <strong>PINECCAT 2030</strong>
+          <span>Pla Integrat d'Energia i Clima de Catalunya · Generalitat de Catalunya</span>
+        </div>
+        <span>→</span>
+      </a>
+      <a class="quick-card" href="pniec.html" style="--cc:#1565c0">
+        <span class="brand-glyph" aria-hidden="true">§</span>
+        <div>
+          <strong>PNIEC 2030</strong>
+          <span>Plan Nacional Integrado de Energía y Clima · España / MITECO</span>
+        </div>
+        <span>→</span>
+      </a>
+      <a class="quick-card" href="proencat.html" style="--cc:#f57c00">
+        <span class="brand-glyph" aria-hidden="true">§</span>
+        <div>
+          <strong>PROENCAT 2050</strong>
+          <span>Prospectiva Energética de Catalunya · ICAEN</span>
+        </div>
+        <span>→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="landing-section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>Elige una normativa energética</h2>
+        <p>Cada asistente abre solo su propio espacio de trabajo con pestañas, para no saturar una única página.</p>
+      </div>
+    </div>
+
+    <div class="selector-grid">
+      <a class="sel-card" href="pinecat.html" style="--cc:#2e7d32;--ccstrong:#1b5e20;--ccsoft:#e8f5e9;--ccline:#a5d6a7">
+        <div class="sel-top">
+          <span class="sel-index">01</span>
+          <span class="sel-tag">Catalunya · Energía i Clima</span>
+        </div>
+        <span class="sel-acronym">PINECCAT 2030</span>
+        <h3>Pla Integrat d'Energia i Clima de Catalunya 2030</h3>
+        <p>Objetivos energéticos y climáticos de Catalunya a 2030: reducción de emisiones de GEH, energías renovables, eficiencia energética y sectores estratégicos.</p>
+        <ul class="sel-list">
+          <li>Objetivos 2030 y sectores energéticos</li>
+          <li>Emisiones de GEH y descarbonización</li>
+          <li>Energías renovables y autoconsumo fotovoltaico</li>
+          <li>Eficiencia energética e intensidad energética</li>
+          <li>Guía, tablas, casos, cuestionario y checklist</li>
+        </ul>
+        <div class="sel-cta"><span>Abrir asistente PINECCAT 2030</span><span aria-hidden="true">→</span></div>
+        <div class="sel-foot"><span>Llei 16/2017</span><span>Reglamento (UE) 2018/1999</span></div>
+      </a>
+
+      <a class="sel-card" href="pniec.html" style="--cc:#1565c0;--ccstrong:#0d47a1;--ccsoft:#e3f2fd;--ccline:#90caf9">
+        <div class="sel-top">
+          <span class="sel-index">02</span>
+          <span class="sel-tag">España · Plan Nacional</span>
+        </div>
+        <span class="sel-acronym">PNIEC 2030</span>
+        <h3>Plan Nacional Integrado de Energía y Clima 2023-2030</h3>
+        <p>Objetivos y políticas de España: descarbonización, eficiencia energética, seguridad de suministro, mercado interior e I+D+I.</p>
+        <ul class="sel-list">
+          <li>Objetivos 2030 y cinco dimensiones UE</li>
+          <li>Políticas y medidas por dimensión</li>
+          <li>Energías renovables y movilidad sostenible</li>
+          <li>Eficiencia energética y ahorro de energía</li>
+          <li>Guía, tablas, casos, cuestionario y checklist</li>
+        </ul>
+        <div class="sel-cta"><span>Abrir asistente PNIEC 2030</span><span aria-hidden="true">→</span></div>
+        <div class="sel-foot"><span>MITECO / IDAE</span><span>Actualización 2023-2030</span></div>
+      </a>
+
+      <a class="sel-card" href="proencat.html" style="--cc:#f57c00;--ccstrong:#ef6c00;--ccsoft:#fff3e0;--ccline:#ffcc80">
+        <div class="sel-top">
+          <span class="sel-index">03</span>
+          <span class="sel-tag">Catalunya · Prospectiva 2050</span>
+        </div>
+        <span class="sel-acronym">PROENCAT 2050</span>
+        <h3>Prospectiva Energética de Catalunya 2050</h3>
+        <p>Neutralidad climática, abandono del modelo fósil-nuclear, soberanía energética con renovables y eficiencia energética.</p>
+        <ul class="sel-list">
+          <li>Objetivos 2050 y principios vertebradores</li>
+          <li>Escenario objetivo y energías renovables</li>
+          <li>Eficiencia energética y soberanía energética</li>
+          <li>Guía, tablas, casos, cuestionario y checklist</li>
+        </ul>
+        <div class="sel-cta"><span>Abrir asistente PROENCAT 2050</span><span aria-hidden="true">→</span></div>
+        <div class="sel-foot"><span>ICAEN</span><span>Abril 2023</span></div>
+      </a>
+    </div>
+
+    <div class="feature-band">
+      <div>
+        <span class="fb-ico">Sin API key</span>
+        <strong>Cálculos en el cliente</strong>
+        <p>Todo se ejecuta en tu navegador. No hay servidores, claves ni uso de datos personales.</p>
+      </div>
+      <div>
+        <span class="fb-ico">Sin instalación</span>
+        <strong>HTML estático</strong>
+        <p>Un solo archivo HTML por asistente más CSS/JS locales. Abre directamente o publícalo gratis.</p>
+      </div>
+      <div>
+        <span class="fb-ico">PWA</span>
+        <strong>Sin conexión</strong>
+        <p>Manifest y service worker: funciona sin red una vez cargado la primera vez.</p>
+      </div>
+      <div>
+        <span class="fb-ico">Imprimir</span>
+        <strong>Listo para PDF</strong>
+        <p>Hoja de estilo de impresión que despliega todos los detalles para guardar como PDF.</p>
+      </div>
+    </div>
+
+    <div class="how-grid">
+      <div class="how-card">
+        <span class="how-n">1</span>
+        <strong>Elige la normativa</strong>
+        <p>PINECCAT 2030, PNIEC 2030 o PROENCAT 2050 desde esta página o desde el menú interno de cada asistente.</p>
+      </div>
+      <div class="how-card">
+        <span class="how-n">2</span>
+        <strong>Recorre las pestañas</strong>
+        <p>Cada asistente organiza guía, calculadoras, tablas, casos, cuestionario y checklist en pestañas independientes.</p>
+      </div>
+      <div class="how-card">
+        <span class="how-n">3</span>
+        <strong>Busca y comprueba</strong>
+        <p>Pulsa <kbd>/</kbd> para buscar en guía, tablas, casos y cuestionario, o imprime la vista para anexarla a tu expediente.</p>
+      </div>
+    </div>
+
+    <div class="landing-host">
+      <div>
+        <h2>Publicar gratis (sin servidor propio)</h2>
+        <p>Sube el repositorio a GitHub y actívalo con GitHub Pages. También funciona en Cloudflare Pages, Netlify o Vercel. Es solo HTML/CSS/JS: no hay build, ni backend, ni base de datos.</p>
+        <p>Lee el <code>README.md</code> del repositorio para los pasos de publicación y el descargo de responsabilidad.</p>
+      </div>
+      <div class="host-options">
+        <div class="host-opt"><strong>GitHub Pages</strong><span>Gratis, repositorio público o privado (con Pro), dominio personalizado.</span></div>
+        <div class="host-opt"><strong>Cloudflare Pages</strong><span>Despliegue continuo desde GitHub, muy rápido y sin coste.</span></div>
+        <div class="host-opt"><strong>Netlify / Vercel</strong><span>Drop de carpeta o conexión con Git; entorno preview incluido.</span></div>
+        <div class="host-opt"><strong>Cualquier hosting estático</strong><span>Sube los archivos a cualquier servidor web; funciona también en file://.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-foot landing-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <span class="brand-glyph small" aria-hidden="true">§</span>
+      <div>
+        <strong>Cuaderno técnico · asistentes PINECCAT 2030 · PNIEC 2030 · PROENCAT 2050</strong>
+        <p>Herramientas personales de apoyo técnico y didáctico. No sustituyen al proyecto, memoria o certificado firmado por técnico competente, ni a la interpretación de la Administración.</p>
+      </div>
+    </div>
+    <div class="foot-links">
+      <a href="pinecat.html">PINECCAT 2030 · Catalunya</a>
+      <a href="pniec.html">PNIEC 2030 · España</a>
+      <a href="proencat.html">PROENCAT 2050 · Catalunya</a>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <span>Sin API keys · datos solo en tu navegador</span>
+    <span>Uso personal</span>
+  </div>
+</footer>
+
+<script src="assets/js/core.js"></script>
+<script>
+Norma.init({
+  id: "landing",
+  title: "Cuaderno técnico · Selector de normativas energéticas",
+  description: "Selector de asistentes PINECCAT 2030, PNIEC 2030 y PROENCAT 2050. Objetivos, calculadoras, tablas, casos y cuestionarios. Sin API key.",
+  badge: "Selector",
+  short: "Asistentes energéticos",
+  footerNote: "Herramientas personales de apoyo técnico y didáctico. Uso personal.",
+  tabs: [
+    { id: "buscar", label: "Buscar", kind: "buscar" }
+  ],
+  searchExtra: [
+    { tipo: "Asistente", titulo: "Asistente PINECCAT 2030 — Pla Integrat d'Energia i Clima de Catalunya", contexto: "abrir pinecat.html", texto: "Objetivos energéticos y climáticos de Catalunya a 2030: reducción de emisiones de GEH, energías renovables, eficiencia energética, seguridad de suministro y sectores estratégicos.", file: "pinecat.html", subtab: "objectius", ref: "pinecat" },
+    { tipo: "Asistente", titulo: "Asistente PNIEC 2030 — Plan Nacional Integrado de Energía y Clima", contexto: "abrir pniec.html", texto: "Objetivos y políticas de España 2023-2030: descarbonización, eficiencia energética, seguridad de suministro, mercado interior de la energía e I+D+I.", file: "pniec.html", subtab: "objectius", ref: "pniec" },
+    { tipo: "Asistente", titulo: "Asistente PROENCAT 2050 — Prospectiva Energética de Catalunya", contexto: "abrir proencat.html", texto: "Prospectiva energética de Catalunya a 2050: neutralidad climática, abandono del modelo fósil-nuclear, soberanía energética con renovables y eficiencia energética.", file: "proencat.html", subtab: "objectius", ref: "proencat" }
+  ]
+});
+</script>
+</body>
+</html>
