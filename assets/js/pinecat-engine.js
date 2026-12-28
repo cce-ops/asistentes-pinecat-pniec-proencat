@@ -4,8 +4,6 @@
    ========================================================================= */
 "use strict";
 
-const SQRT3 = Math.sqrt(3);
-
 /* Objetivos PINECCAT 2030 (valores orientativos del documento técnico) */
 const PINECAT_OBJ = {
   reduccionGEHdifusos: 37.7,   /* % vs 2005 (España, Reglamento esfuerzos compartidos) */
@@ -19,13 +17,13 @@ const PINECAT_OBJ = {
 /* Cálculo de reducción de emisiones GEH sector difuso */
 function gepReduccionDifusos(d) {
   const emisiones2005 = Math.max(0, Number(d.emisiones2005) || 0);
-  const objetivo = PINECAT_OBJ.reduccionDifusos;
-  const objetivoAbsoluto = emisiones2005 * (1 - PINECAT_OBJ.reduccionDifusos / 100);
+  const objetivo = PINECAT_OBJ.reduccionGEHdifusos;
+  const objetivoAbsoluto = emisiones2005 * (1 - objetivo / 100);
   const reduccionActual = Math.max(0, Number(d.reduccionActual) || 0);
   const reduccionPct = emisiones2005 > 0 ? (reduccionActual / emisiones2005) * 100 : 0;
   const restante = Math.max(0, emisiones2005 - reduccionActual - objetivoAbsoluto);
   return {
-    emisiones2005, objetivo: PINECAT_OBJ.reduccionDifusos, objetivoAbsoluto: objetivoAbsoluto.toFixed(1),
+    emisiones2005, objetivo, objetivoAbsoluto: objetivoAbsoluto.toFixed(1),
     reduccionActual, reduccionPct: reduccionPct.toFixed(1), restante: restante.toFixed(1),
     cumplimiento: reduccionActual >= objetivoAbsoluto,
     notas: ["Sector difuso: reducción del 37,7% en 2030 respecto a 2005 (España, Reglamento esfuerzos compartidos).",

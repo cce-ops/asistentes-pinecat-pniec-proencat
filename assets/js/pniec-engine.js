@@ -4,8 +4,6 @@
    ========================================================================= */
 "use strict";
 
-const SQRT3 = Math.sqrt(3);
-
 /* Objetivos PNIEC 2030 (valores orientativos del documento) */
 const PNIEC_OBJ = {
   reduccionGEH: 32.0,      /* % vs 1990 emisiones brutas totales (borrador revisión PNIEC) */
