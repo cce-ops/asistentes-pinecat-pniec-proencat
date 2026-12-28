@@ -787,18 +787,19 @@ details[open] > summary .chev { transform: rotate(180deg); background: var(--acc
 .tooltip {
   position: fixed;
   z-index: 9999;
-  max-width: 22rem;
-  padding: .55rem .75rem;
-  background: #111;
-  color: #fff;
-  border-radius: 6px;
+  max-width: min(22rem, calc(100vw - 24px));
+  padding: .55rem 1.6rem .55rem .75rem;
+  background: #1f1e1b;
+  color: #f4f0e6;
+  border: 1px solid #3b3834;
+  border-radius: 8px;
   font-size: .82rem;
-  line-height: 1.4;
-  box-shadow: 0 4px 12px rgba(0,0,0,.35);
+  line-height: 1.45;
+  overflow-wrap: break-word;
+  box-shadow: 0 8px 24px -8px rgba(0,0,0,.55);
   pointer-events: none;
-  user-select: none;
 }
 .tooltip[hidden], .tooltip:not(.is-visible) { visibility: hidden; opacity: 0; }
-.tooltip.is-visible { visibility: visible; opacity: 1; transition: opacity .15s ease, transform .15s ease; }
+.tooltip.is-visible { visibility: visible; opacity: 1; pointer-events: auto; transition: opacity .15s ease, transform .15s ease; }
 .tip-close { position: absolute; top: .15rem; right: .25rem; background: transparent; border: none; color: #aaa; font-size: 1.1rem; line-height: 1; cursor: pointer; padding: 0 .1rem; }
 .tip-close:hover { color: #fff; }

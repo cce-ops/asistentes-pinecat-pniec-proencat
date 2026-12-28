@@ -26,7 +26,7 @@
       ${caption ? `<figcaption>${caption}</figcaption>` : ""}</figure>`;
   }
   function svgBarras(titulo, filas, color) {
-    const h = 34, top = 30, w = 540, labelW = 210, barMax = 230;
+    const h = 34, top = 30, w = 620, labelW = 255, barMax = 260;
     const max = Math.max.apply(null, filas.map((f) => Number(f[1]) || 0).concat([1]));
     const svgH = top + filas.length * h + 14;
     return `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${w} ${svgH}' role='img' aria-label='${titulo}'>

@@ -26,7 +26,7 @@
       ${caption ? `<figcaption>${caption}</figcaption>` : ""}</figure>`;
   }
   function svgBarras(titulo, filas, color) {
-    const h = 34, top = 30, w = 540, labelW = 210, barMax = 230;
+    const h = 34, top = 30, w = 620, labelW = 255, barMax = 260;
     const max = Math.max.apply(null, filas.map((f) => Number(f[1]) || 0).concat([1]));
     const svgH = top + filas.length * h + 14;
     return `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${w} ${svgH}' role='img' aria-label='${titulo}'>
@@ -40,15 +40,31 @@
       }).join("")}
     </svg>`;
   }
+  function wrapText(txt, maxChars) {
+    const words = String(txt || "").split(/\s+/);
+    const lines = [];
+    let cur = "";
+    words.forEach((w) => {
+      if (cur && (cur + " " + w).length > maxChars) { lines.push(cur); cur = w; }
+      else cur = (cur + " " + w).trim();
+    });
+    if (cur) lines.push(cur);
+    return lines;
+  }
   function svgCajas(titulo, cajas, color) {
     const n = cajas.length, w = 560, gap = 10, cw = Math.floor((w - 24 - gap * (n - 1)) / n);
-    return `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${w} 130' role='img' aria-label='${titulo}'>
+    const maxChars = Math.max(12, Math.floor(cw / 5.8));
+    return `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${w} 150' role='img' aria-label='${titulo}'>
       <text x='12' y='19' font-family='sans-serif' font-size='12' font-weight='bold' fill='#1f2937'>${titulo}</text>
       ${cajas.map((c, i) => {
-        const x = 12 + i * (cw + gap);
-        return `<rect x='${x}' y='36' width='${cw}' height='74' rx='6' fill='#e3f2fd' stroke='${color || "#1565c0"}' stroke-width='1.5'/>
-          <text x='${x + cw / 2}' y='68' text-anchor='middle' font-family='sans-serif' font-size='11' font-weight='bold' fill='#0d47a1'>${c[0]}</text>
-          <text x='${x + cw / 2}' y='88' text-anchor='middle' font-family='sans-serif' font-size='9.5' fill='#374151'>${c[1]}</text>`;
+        const x = 12 + i * (cw + gap), cx = x + cw / 2;
+        const tLines = wrapText(c[0], maxChars);
+        const dLines = wrapText(c[1], maxChars);
+        const dY = 58 + tLines.length * 13 + 4;
+        const h = Math.max(92, dY + dLines.length * 12 + 10 - 36);
+        return `<rect x='${x}' y='36' width='${cw}' height='${h}' rx='6' fill='#e3f2fd' stroke='${color || "#1565c0"}' stroke-width='1.5'/>
+          ${tLines.map((l, li) => `<text x='${cx}' y='${58 + li * 13}' text-anchor='middle' font-family='sans-serif' font-size='10.5' font-weight='bold' fill='#0d47a1'>${l}</text>`).join("")}
+          ${dLines.map((l, li) => `<text x='${cx}' y='${dY + li * 12}' text-anchor='middle' font-family='sans-serif' font-size='9' fill='#374151'>${l}</text>`).join("")}`;
       }).join("")}
     </svg>`;
   }

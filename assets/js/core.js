@@ -88,10 +88,9 @@
   }
 
   /* ---------- Tooltip "?" (valores orientativos / conceptos) ---------- */
-  let tooltipEl = null, tooltipTimer = null;
+  let tooltipEl = null, tooltipTimer = null, tooltipPinned = false;
   function helpBtn(text, placement = "top") {
-    const id = "help-" + Math.random().toString(36).slice(2, 8);
-    return `<span class="help-wrap"><button type="button" class="help-btn" aria-describedby="${id}" aria-haspopup="true" data-help-text="${esc(text)}" data-help-placement="${placement}">?</button><div class="tooltip" id="${id}" role="tooltip" data-placement="${placement}" hidden>${esc(text)}<button class="tip-close" aria-label="Cerrar">×</button></div></span>`;
+    return `<span class="help-wrap"><button type="button" class="help help-btn" data-help-text="${esc(text)}" data-help-placement="${placement}" aria-haspopup="true">?</button></span>`;
   }
   function initTooltips() {
     const create = () => {
@@ -100,15 +99,21 @@
       tooltipEl.className = "tooltip";
       tooltipEl.setAttribute("role", "tooltip");
       document.body.appendChild(tooltipEl);
+      tooltipEl.addEventListener("mouseenter", () => clearTimeout(tooltipTimer));
+      tooltipEl.addEventListener("mouseleave", () => { if (!tooltipPinned) { clearTimeout(tooltipTimer); tooltipTimer = setTimeout(hide, 120); } });
     };
-    const show = (btn, text, placement) => {
+    const hide = () => {
+      tooltipPinned = false;
+      if (tooltipEl) { tooltipEl.classList.remove("is-visible"); tooltipEl.hidden = true; }
+    };
+    const show = (btn, text, placement, pin) => {
       create();
+      tooltipPinned = !!pin;
+      tooltipEl.classList.remove("is-visible");
       tooltipEl.hidden = false;
       tooltipEl.dataset.placement = placement;
       tooltipEl.innerHTML = esc(text) + `<button class="tip-close" aria-label="Cerrar">×</button>`;
       tooltipEl.style.left = "0"; tooltipEl.style.top = "0";
-      tooltipEl.style.visibility = "hidden"; tooltipEl.style.opacity = "0";
-      tooltipEl.style.transform = "translateY(0)";
       const rect = btn.getBoundingClientRect();
       const { width: tw, height: th } = tooltipEl.getBoundingClientRect();
       let left, top, place = placement;
@@ -116,41 +121,35 @@
       if (place === "bottom") { left = rect.left + rect.width / 2 - tw / 2; top = rect.bottom + 8; if (top + th > window.innerHeight - 8) { place = "top"; top = rect.top - th - 8; } }
       if (place === "left") { left = rect.left - tw - 8; top = rect.top + rect.height / 2 - th / 2; if (left < 8) { place = "right"; left = rect.right + 8; } }
       if (place === "right") { left = rect.right + 8; top = rect.top + rect.height / 2 - th / 2; if (left + tw > window.innerWidth - 8) { place = "left"; left = rect.left - tw - 8; } }
+      left = Math.max(8, Math.min(left, window.innerWidth - tw - 8));
+      top = Math.max(8, Math.min(top, window.innerHeight - th - 8));
       tooltipEl.dataset.placement = place;
       tooltipEl.style.left = left + "px"; tooltipEl.style.top = top + "px";
       requestAnimationFrame(() => { tooltipEl.classList.add("is-visible"); });
     };
-    const hide = () => { if (tooltipEl) { tooltipEl.classList.remove("is-visible"); tooltipEl.hidden = true; } };
+    const trigger = (el) => el && el.closest(".help, .help-btn");
     document.body.addEventListener("mouseenter", (ev) => {
-      const btn = ev.target.closest(".help");
-      if (!btn) return;
+      const btn = trigger(ev.target);
+      if (!btn || tooltipPinned) return;
       const text = btn.getAttribute("data-help-text");
-      const placement = btn.getAttribute("data-help-placement") || "top";
       if (!text) return;
       clearTimeout(tooltipTimer);
-      tooltipTimer = setTimeout(() => show(btn, text, placement), 150);
+      tooltipTimer = setTimeout(() => show(btn, text, btn.getAttribute("data-help-placement") || "top", false), 150);
     }, true);
     document.body.addEventListener("mouseleave", (ev) => {
-      const btn = ev.target.closest(".help");
-      if (!btn) return;
+      if (tooltipPinned || !trigger(ev.target)) return;
       clearTimeout(tooltipTimer);
       tooltipTimer = setTimeout(hide, 120);
     }, true);
     document.body.addEventListener("click", (ev) => {
-      const btn = ev.target.closest(".help");
-      const close = ev.target.closest(".tip-close");
-      if (close) { hide(); return; }
+      if (ev.target.closest(".tip-close")) { hide(); return; }
+      const btn = trigger(ev.target);
       if (btn) {
-        const isVisible = tooltipEl && tooltipEl.classList.contains("is-visible") && !tooltipEl.hidden;
-        if (isVisible && !tooltipEl.contains(btn)) { hide(); return; }
-        if (!isVisible) {
-          const text = btn.getAttribute("data-help-text");
-          const placement = btn.getAttribute("data-help-placement") || "top";
-          if (text) show(btn, text, placement);
-        } else {
-          hide();
-        }
-      } else {
+        clearTimeout(tooltipTimer);
+        const text = btn.getAttribute("data-help-text");
+        if (text) show(btn, text, btn.getAttribute("data-help-placement") || "top", true);
+        else hide();
+      } else if (!tooltipEl || !tooltipEl.contains(ev.target)) {
         hide();
       }
     });
