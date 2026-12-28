@@ -315,8 +315,34 @@
     render();
   }
 
+  function mountFiguras(panel) {
+    const fig = (src, alt, titulo, ref) => `<figure class="diagram">
+      <div class="diagram-head"><span class="fig-title">${titulo}</span></div>
+      <div class="diagram-frame" role="img" aria-label="${alt}"><img src="assets/img/figuras/${src}" alt="${alt}" loading="lazy"></div>
+      <figcaption><strong>${titulo}.</strong> ${ref}</figcaption>
+    </figure>`;
+    panel.innerHTML = `<div class="panel-head"><p class="eyebrow">PROENCAT 2050 · gràfics originals</p><h2>Gràfics del document oficial</h2>
+      <p class="lede-sm">Figures originals extretes de la Prospectiva Energètica de Catalunya 2050 (ICAEN), amb la numeració i la pàgina de l'original.</p></div>
+      <div class="callout callout-info"><div class="callout-title">Font</div><div class="callout-body"><p>Recorts d'alta resolució de <em>Prospectiva energètica de Catalunya 2050</em> (ICAEN, 1a edició abril 2023 / Acord del Govern GOV/130/2023). S'indica el número de figura i la pàgina del document.</p></div></div>
+      <div class="card">
+        ${fig("proencat-f4-1.png", "Figura 4.1. Esquema de la governança per a la implantació de les energies renovables en el territori",
+          "Figura 4.1. Esquema de la governança per a la implantació de les energies renovables en el territori", "PROENCAT 2050 · pàg. 119.")}
+        ${fig("proencat-f5-1.png", "Figura 5.1. Esquema simplificat del sistema energètic català per a l'any 2019",
+          "Figura 5.1. Esquema simplificat del sistema energètic català per a l'any 2019", "PROENCAT 2050 · pàg. 144.")}
+        ${fig("proencat-f5-2.png", "Figura 5.2. Consum total d'energia final per fonts d'energia (2017-2050)",
+          "Figura 5.2. Consum total d'energia final per fonts d'energia en el període 2017–2050", "PROENCAT 2050 · pàg. 146.")}
+        ${fig("proencat-f5-3.png", "Figura 5.3. Consum total d'energia final en els dos escenaris analitzats (2017-2050)",
+          "Figura 5.3. Consum total d'energia final en els dos escenaris analitzats (2017–2050)", "PROENCAT 2050 · pàg. 148.")}
+        ${fig("proencat-f5-7.png", "Figura 5.7. Potència elèctrica instal·lada a l'escenari objectiu (2017-2050, MW)",
+          "Figura 5.7. Potència elèctrica instal·lada a l'escenari objectiu (2017–2050, MW)", "PROENCAT 2050 · pàg. 155.")}
+        ${fig("proencat-f5-13.png", "Figura 5.13. Evolució de les emissions de CO2 degudes a l'energia (1990-2050)",
+          "Figura 5.13. Evolució de les emissions de CO₂ degudes a l'energia (1990–2050)", "PROENCAT 2050 · pàg. 170.")}
+      </div>`;
+  }
+
   const MOUNTES = {
     objectius: mountObjectius,
+    figuras: mountFiguras,
     principios: mountPrincipios,
     escenario: mountEscenario,
     renovables: mountRenovables,

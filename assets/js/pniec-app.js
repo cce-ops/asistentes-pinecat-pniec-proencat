@@ -327,8 +327,34 @@
     });
   }
 
+  function mountFiguras(panel) {
+    const fig = (src, alt, titulo, ref) => `<figure class="diagram">
+      <div class="diagram-head"><span class="fig-title">${titulo}</span></div>
+      <div class="diagram-frame" role="img" aria-label="${alt}"><img src="assets/img/figuras/${src}" alt="${alt}" loading="lazy"></div>
+      <figcaption><strong>${titulo}.</strong> ${ref}</figcaption>
+    </figure>`;
+    panel.innerHTML = `<div class="panel-head"><p class="eyebrow">PNIEC 2030 · gráficos originales</p><h2>Gráficos del documento oficial</h2>
+      <p class="lede-sm">Figuras originales extraídas del PNIEC 2023–2030 (MITECO), con su numeración y página de origen.</p></div>
+      <div class="callout callout-info"><div class="callout-title">Fuente</div><div class="callout-body"><p>Recortes de alta resolución del <em>Plan Nacional Integrado de Energía y Clima 2023–2030</em> (MITECO). Se indica el número de figura y la página del documento.</p></div></div>
+      <div class="card">
+        ${fig("pniec-f2-1.png", "Figura 2.1. Emisiones de CO2eq por sector. Histórico y proyección a 2030",
+          "Figura 2.1. Emisiones de CO₂eq por sector. Histórico y proyección a 2030 (ktCO₂eq)", "PNIEC 2023–2030 · pág. 69.")}
+        ${fig("pniec-f2-2.png", "Figura 2.2. Objetivo de emisiones 2030. Serie histórica 2005-2022 y trayectoria prevista",
+          "Figura 2.2. Objetivo de emisiones 2030. Serie histórica (2005–2022) y trayectoria prevista", "PNIEC 2023–2030 · pág. 71.")}
+        ${fig("pniec-f2-4.png", "Figura 2.4. Aportación de las energías renovables sobre el consumo final de energía",
+          "Figura 2.4. Aportación de las energías renovables sobre el consumo final de energía", "PNIEC 2023–2030 · pág. 73.")}
+        ${fig("pniec-f2-5.png", "Figura 2.5. Evolución de la potencia instalada por tecnología (MW)",
+          "Figura 2.5. Evolución de la potencia instalada por tecnología (MW)", "PNIEC 2023–2030 · pág. 76.")}
+        ${fig("pniec-f2-6.png", "Figura 2.6. Objetivo acumulado de ahorro de energía final: 2021-2030",
+          "Figura 2.6. Objetivo acumulado de ahorro de energía final: 2021–2030", "PNIEC 2023–2030 · pág. 85.")}
+        ${fig("pniec-f2-8.png", "Figura 2.8. Dependencia energética en España en 2019 y 2030",
+          "Figura 2.8. Dependencia energética en España en 2019 y 2030", "PNIEC 2023–2030 · pág. 94.")}
+      </div>`;
+  }
+
   const MOUNTES = {
     objectius: mountObjectius,
+    figuras: mountFiguras,
     dimensiones: mountDimensiones,
     politicas: mountPoliticas,
     renovables: mountRenovables,

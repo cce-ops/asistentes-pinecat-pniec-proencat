@@ -343,8 +343,34 @@
     });
   }
 
+  function mountFiguras(panel) {
+    const fig = (src, alt, titulo, ref) => `<figure class="diagram">
+      <div class="diagram-head"><span class="fig-title">${titulo}</span></div>
+      <div class="diagram-frame" role="img" aria-label="${alt}"><img src="assets/img/figuras/${src}" alt="${alt}" loading="lazy"></div>
+      <figcaption><strong>${titulo}.</strong> ${ref}</figcaption>
+    </figure>`;
+    panel.innerHTML = `<div class="panel-head"><p class="eyebrow">PINECCAT 2030 · gràfics originals</p><h2>Gràfics del document oficial</h2>
+      <p class="lede-sm">Figures originals extretes del document tècnic del PINECCAT 2030 (Generalitat de Catalunya), amb la numeració i la pàgina de l'original.</p></div>
+      <div class="callout callout-info"><div class="callout-title">Font</div><div class="callout-body"><p>Recorts d'alta resolució del document <em>Pla Integrat d'Energia i Clima de Catalunya 2030 · Document tècnic</em> (versió de procés participatiu). S'indica el número de figura i la pàgina del document.</p></div></div>
+      <div class="card">
+        ${fig("pinecat-f3-2.png", "Figura 3.2. Consum d'energia final per formes d'energia i per sectors (2022)",
+          "Figura 3.2. Consum d'energia final a Catalunya per formes d'energia i per sectors (2022)", "PINECCAT 2030 · pàg. 11.")}
+        ${fig("pinecat-f3-3.png", "Figura 3.3. Evolució del consum d'energia final per sectors (2000-2022)",
+          "Figura 3.3. Evolució del consum d'energia final a Catalunya per sectors (2000–2022)", "PINECCAT 2030 · pàg. 11.")}
+        ${fig("pinecat-f3-5.png", "Figura 3.5. Evolució de la intensitat energètica final (2000-2022)",
+          "Figura 3.5. Evolució de la intensitat energètica final a Catalunya (2000–2022)", "PINECCAT 2030 · pàg. 12.")}
+        ${fig("pinecat-f3-7.png", "Figura 3.7. Producció bruta d'energia elèctrica per formes d'energia (2022)",
+          "Figura 3.7. Producció bruta d'energia elèctrica per formes d'energia a Catalunya (2022)", "PINECCAT 2030 · pàg. 13.")}
+        ${fig("pinecat-f3-12.png", "Figura 3.12. Emissions totals brutes de GEH a Catalunya (1990-2021)",
+          "Figura 3.12. Emissions totals brutes de GEH a Catalunya (1990–2021)", "PINECCAT 2030 · pàg. 17 · Font: OCCC.")}
+        ${fig("pinecat-f3-13.png", "Figura 3.13. Distribució de les emissions de GEH l'any 2021 per àmbits d'activitat",
+          "Figura 3.13. Distribució de les emissions de GEH a Catalunya l'any 2021 per àmbits d'activitat", "PINECCAT 2030 · pàg. 17 · Font: OCCC.")}
+      </div>`;
+  }
+
   const MOUNTES = {
     objectius: mountObjectius,
+    figuras: mountFiguras,
     sectors: mountSectors,
     emissions: mountEmissions,
     renovables: mountRenovables,

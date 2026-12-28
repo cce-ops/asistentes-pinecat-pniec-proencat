@@ -32,6 +32,7 @@ const PNIEC_CONFIG = {
     { id: "politicas", label: "Políticas y medidas", kind: "mount", mount: null },
     { id: "renovables", label: "Energías renovables", kind: "mount", mount: null },
     { id: "eficiencia", label: "Eficiencia energética", kind: "mount", mount: null },
+    { id: "figuras", label: "Gráficos originales", kind: "mount", mount: null },
     { id: "guia", label: "Guía", kind: "guide" },
     { id: "tablas", label: "Tablas", kind: "tablas" },
     { id: "casos", label: "Casos corregidos", kind: "casos" },

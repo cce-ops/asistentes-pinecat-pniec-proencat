@@ -750,6 +750,7 @@ details[open] > summary .chev { transform: rotate(180deg); background: var(--acc
   .g-block, .case-body > * { break-inside: avoid; }
   .chev { display: none !important; }
   .diagram-frame svg { min-width: 0; }
+.diagram-frame img { display: block; width: 100%; max-width: 900px; height: auto; margin: 0 auto; background: #fff; border: 1px solid var(--line-soft); }
   .tabla-wrap { overflow: visible !important; border-color: #aaa; }
   .tabla { font-size: 8.5pt; }
   .tabla th, .tabla td { padding: 3px 5px; min-width: 0; }

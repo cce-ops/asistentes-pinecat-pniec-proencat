@@ -32,6 +32,7 @@ const PINECAT_CONFIG = {
     { id: "emissions", label: "Emissions de GEH", kind: "mount", mount: null },
     { id: "renovables", label: "Energies renovables", kind: "mount", mount: null },
     { id: "eficiencia", label: "Eficiència energètica", kind: "mount", mount: null },
+    { id: "figuras", label: "Gràfics originals", kind: "mount", mount: null },
     { id: "guia", label: "Guía", kind: "guide" },
     { id: "tablas", label: "Tablas", kind: "tablas" },
     { id: "casos", label: "Casos corregidos", kind: "casos" },
