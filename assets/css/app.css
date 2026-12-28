@@ -635,14 +635,6 @@ details[open] > summary .chev { transform: rotate(180deg); background: var(--acc
 .how-card .how-n { font-family: var(--mono); font-size: .68rem; font-weight: 700; color: var(--accent-strong); display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--accent-soft); border: 1px solid var(--accent-line); margin-bottom: .7rem; }
 .how-card strong { display: block; font-family: var(--serif); font-size: 1.1rem; margin-bottom: .25rem; }
 .how-card p { font-size: .86rem; color: var(--muted); line-height: 1.55; }
-.landing-host { margin-top: clamp(2.6rem, 6vw, 4.5rem); background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: clamp(20px, 3.2vw, 36px); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(1.2rem, 3vw, 2.5rem); align-items: center; box-shadow: var(--shadow); }
-.landing-host h2 { font-size: clamp(1.6rem, 2.7vw, 2.2rem); margin-bottom: .5rem; }
-.landing-host p { font-size: .9rem; color: var(--muted); line-height: 1.6; }
-.landing-host p + p { margin-top: .5rem; }
-.host-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
-.host-opt { border: 1px solid var(--line); border-radius: 12px; padding: .65rem .75rem; background: var(--card-2); }
-.host-opt strong { display: block; font-family: var(--serif); font-size: 1rem; }
-.host-opt span { font-size: .76rem; color: var(--muted); line-height: 1.4; display: block; margin-top: .1rem; }
 .landing-foot { margin-top: clamp(2.6rem, 6vw, 4.5rem); }
 
 @media (max-width: 1020px) {
@@ -663,7 +655,6 @@ details[open] > summary .chev { transform: rotate(180deg); background: var(--acc
   .feature-band { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .calc-layout, .calc-layout.wide-form { grid-template-columns: 1fr; }
   .normativa-grid { grid-template-columns: 1fr; }
-  .landing-host { grid-template-columns: 1fr; }
   .quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
@@ -693,7 +684,6 @@ details[open] > summary .chev { transform: rotate(180deg); background: var(--acc
   .sel-card { display: flex; flex-direction: column; }
   .sel-card::before { inset: 0 0 auto 0; width: auto; height: 6px; }
   .sel-card > .sel-cta, .sel-card > .sel-foot { align-self: stretch; }
-  .host-options { grid-template-columns: 1fr; }
   .case-opts, .quiz-options { gap: .42rem; }
   .diagram-frame svg { min-width: 480px; }
   .result-card .kv-row { grid-template-columns: 1fr; }
